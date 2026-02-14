@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY VALENTINE'S DAY!</title>
+
+<style>
+  /* Reset */
+  * { margin:0; padding:0; box-sizing:border-box; font-family: 'Lucida Handwriting', cursive; }
+  html { scroll-behavior: smooth; }
+  body { background-color: #ffc0cb; overflow-x:hidden; }
+
+  /* Navbar */
+  .navbar {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, #FFCDC9, #FDACAC, #FD7979);
+    padding: 8px 0;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    border-radius: 20px;
+    z-index: 100;
+  }
+
+  .navbar ul { display:flex; list-style:none; gap:5px; margin-left:20px; }
+  .navbar li a {
+    text-decoration:none;
+    color:#fff;
+    font-size: clamp(16px,3.5vw,22px);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding: clamp(6px,1.2vw,10px) clamp(10px,2.5vw,16px);
+    border-radius:12px;
+    transition:0.3s;
+    white-space:nowrap;
+  }
+  .navbar li a:hover { background: rgba(255,255,255,0.2); color:#ff1100; }
+  .heart { opacity:0; transition:0.3s; }
+  .navbar li:hover .heart { opacity:1; }
+
+  /* Sections */
+  section {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+    color:#fff;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    padding:20px;
+  }
+
+  #home { background:#FDACAC; }
+  #about { background:#FFCDC9; }
+  #services { background:#FDACAC; color:#000; }
+
+  #home img { max-width:80%; margin-top:20px; border-radius:15px; box-shadow:0 8px 15px rgba(0,0,0,0.2); }
+
+  /* Floating hearts */
+  .floating-heart { position:absolute; font-size:20px; animation: float 5s linear infinite; opacity:0.8; }
+  @keyframes float { to { transform: translateY(-400px) scale(1.5); opacity:0; } }
+
+  h3 { font-size: clamp(24px,5vw,50px); margin-bottom:15px; line-height:1.2; }
+
+  /* Music Player */
+  .music-wrapper { display:flex; gap:40px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .music-card-frame { background:#FEEAC9; padding:20px; border-radius:10px; }
+  .music-card { background:#ffc6c6; width:320px; padding:20px; border-radius:6px; color:#000; text-align:center; }
+  .music-card img { width:100%; border-radius:4px; margin-bottom:12px; }
+  .music-card h3 { font-size:16px; margin-bottom:3px; }
+  .music-card p { font-size:13px; opacity:0.7; }
+  .progress-container { margin:5px 0; }
+  .progress { width:100%; }
+  .controls { display:flex; justify-content:center; align-items:center; gap:10px; margin:10px 0; }
+  .play-btn, .prev-btn, .next-btn { width:50px; height:50px; background:#000; color:#fff; border-radius:50%; font-size:20px; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .wave { margin-top:12px; font-size:18px; letter-spacing:4px; opacity:0.7; }
+
+  /* Lyrics rectangle */
+  .lyrics {
+    width: 520px;      /* wider */
+    height: 320px;     /* taller */
+    background: #FEEAC9;
+    backdrop-filter: blur(10px);
+    padding:20px;
+    border-radius:12px;
+    color:#000;
+    overflow-y:auto;
+    font-size: 14px;    /* smaller text */
+  }
+  .lyrics h4 { margin-bottom:10px; font-size: 16px; } /* smaller heading */
+
+  /* Mobile */
+  @media (max-width:600px) {
+    .music-wrapper { flex-direction:column; align-items:center; gap:20px; }
+    .music-card, .lyrics { width:90%; height:auto; } 
+    .controls { gap:5px; }
+  }
+  .wave {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    height: 20px;
+  }
+
+  .wave span {
+    width: 5px;
+    height: 10px;
+    background: #000;
+    border-radius: 5px;
+    animation: waveMove 1s infinite ease-in-out;
+    animation-play-state: paused;
+  }
+
+  .wave span:nth-child(1) { animation-delay: 0s; }
+  .wave span:nth-child(2) { animation-delay: .1s; }
+  .wave span:nth-child(3) { animation-delay: .2s; }
+  .wave span:nth-child(4) { animation-delay: .3s; }
+  .wave span:nth-child(5) { animation-delay: .4s; }
+
+  @keyframes waveMove {
+    0% { height: 8px; }
+    50% { height: 28px; }
+    100% { height: 8px; }
+  }
+/* FIX MESSAGE SECTION LAYOUT */
+#about {
+  display: flex;
+  flex-direction: row;      /* make it horizontal */
+  justify-content: space-between;
+  align-items: stretch;     /* remove center alignment */
+  padding: 60px 80px;
+  gap: 40px;
+}
+
+.message-box {
+  background: #FEEAC9;
+  color: #000;
+  width: 50%;
+  min-height: 150px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 100px;
+  margin-top: 100px;
+}
+
+/* Mobile max 350px */
+@media (max-width:600px) {
+  #about {
+    flex-direction: column !important;
+    padding: 30px 20px;
+  }
+
+  .message-box {
+    width: 100% !important;
+    font-size: 15px;
+    padding: 20px;
+    margin-top: 10px;
+  }
+}
+/* Decorative Images Around Message */
+#about {
+  position: relative;
+  overflow: hidden;
+}
+
+/* small floating images */
+.decor-img {
+  position: absolute;
+  width: 120px;
+  height: 80px;
+  object-fit: contain;
+  opacity: 0.9;
+  animation: floatDecor 6s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+/* positions */
+.decor1 { top: 37%; left: 2%; }
+.decor2 { bottom: 50%; left: 2%; }
+.decor3 { top: 2%; right: 0%; }
+.decor4 { bottom: 5%; right: 8%; }
+
+/* floating animation */
+@keyframes floatDecor {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+/* smaller for mobile */
+
+
+
+
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <ul>
+    <li><a href="#home">Home <span class="heart">❤️</span></a></li>
+    <li><a href="#about">Message <span class="heart">💌</span></a></li>
+    <li><a href="#services">Music <span class="heart">🎵</span></a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <h3>Happy Valentine's Day!</h3>
+  <img src="img/fl.jpg" alt="Valentine Meme">
+  <div class="floating-heart" style="left:20%">❤️</div>
+  <div class="floating-heart" style="left:35%; animation-delay:1s">💖</div>
+  <div class="floating-heart" style="left:50%; animation-delay:2s">💗</div>
+  <div class="floating-heart" style="left:65%; animation-delay:1.5s">❤️</div>
+  <div class="floating-heart" style="left:80%; animation-delay:.5s">💖</div>
+</section>
+
+<section id="about"> 
+  <div class="message-box">
+    <p>
+      Hiii Seiii! Happy Valentine’s Day!! <br><br>
+      kamusta? I hope you’re always doing well. <br><br>
+      If you ever have problems or just need someone <br><br> 
+      to talk to, I’m always here to listen. <br><br>
+      I might not be great at giving advice, <br><br>
+      good listener naman ako eme HAHAHAH. <br><br>
+
+      I made this simple website just for you because <br><br>
+      I didn’t want to greet you sa chat lang, <br><br>
+      maarte ako ei. I want it to be special <br><br>
+      kahit na simple lang yung website hehe.
+      <br><br>
+      Happy Valentine’s Day again ^^ 💗
+    </p>
+  </div>
+
+  <div class="message-box">
+    <p>
+     hi seii^^ this message naman is for my confession again nyahahahha, <br><br>
+     so ano gusto pa rin kita kahit friends lang turing mo sakin <br><br>
+     dw I just want to make an effort kaya ginawa ko tong website <br><br>
+     baka kasi isipin mo na kaya ko ginawa to <br><br>
+     kasi gusto ko magpalakas sayo HAHAHAHHAH, <br><br>
+     it may not be the best website you've seen <br><br>
+     but I did my best to make this ^^<br><br>
+     <hr>
+     <br>
+     I hope you like it and I hope it makes you smile ^^ <br><br> 
+     Enjoy your day and don't mind the muisic, <br><br>
+     yung meaning lang ng song is relatable <br><br> kaya andyan HAHAHHAHAH<br><br>
+     
+    </p>
+  </div>
+
+  <!-- Decorative Images -->
+<img src="img/1.jpg" class="decor-img decor1">
+<img src="img/2.jpg" class="decor-img decor2">
+<img src="img/3.jpg" class="decor-img decor3">
+<img src="img/4.jpeg" class="decor-img decor4">
+
+</section>
+
+<section id="services">
+  <div class="music-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="music-card-frame">
+      <div class="music-card">
+        <img src="img/music1.jpg" id="musicImg">
+        <h3 id="musicTitle">Tahanan</h3>
+        <p id="musicArtist">El Manu</p>
+        <div class="wave" id="wave">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="progress-container">
+          <input type="range" class="progress" value="0">
+        </div>
+        <div class="controls">
+          <div class="prev-btn" id="prevBtn">⏮</div>
+          <div class="play-btn" id="playBtn">▶</div>
+          <div class="next-btn" id="nextBtn">⏭</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="lyrics">
+      <h4>Meaning</h4>
+      <p id="lyricsText">
+        The song 'Tahanan' by El Manu talks about a love <br>
+        that endures challenges and promises to always <br>
+        be there for the beloved. The lyrics convey a sense<br>
+        of commitment and unwavering support, symbolizing the <br>
+        idea of being a safe haven for someone amidst <br>
+        life's uncertainties.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<audio id="audio" src="audio/song1.mp3"></audio>
+
+<script>
+  // Songs
+const songs = [
+  { title: "Tahanan", artist: "El Manu", img: "img/tahanan.jpg", src: "audio/tahanan.mp3", lyrics: " The song 'Tahanan' by El Manu talks about a love <br> <br>that endures challenges and promises to always <br><br>be there for the beloved. The lyrics convey a sense<br><br>of commitment and unwavering support, symbolizing the <br><br>idea of being a safe haven for someone amidst <br><br>life's uncertainties." },
+  { title: "Look after You", artist: "The Fray", img: "img/look.jpg", src: "audio/look.mp3", lyrics: " Look after you means to take care of someone, <br><br> ensuring their safety, health, and well-being, <br><br>often involving responsibility for their needs, <br><br>like providing food, comfort, or protection, and can <br><br>also refer to the loving commitment in songs <br><br>like The Fray's Look After You. " },
+  { title: "Ginintuang Tanawin", artist: "Wilbert Ross", img: "img/gin.jpg", src: "audio/gin.mp3", lyrics: "The song Ginintuang Tanawin by Wilbert Ross deals with <br><br> the confusion of emotions and love for a friend. <br><br> It expresses the desire to be loved in return,<br><br>  while questioning whether the feelings are real <br><br>  or just a dream, amidst the turmoil in the mind." },
+  { title: "Ngiti", artist: "The Juans", img: "img/ngi.png", src: "audio/Ngiti.mp3", lyrics: "Ngiti by The Juans is an inspiring song about finding <br><br> unexpected joy,  companionship, and renewed color in life <br><br> through  someone  who brings genuine happiness.  <br><br> It highlights how a simple smile from an unexpected person <br><br> can lift  someone out of sadness, serving as a message of hope  <br><br> and appreciation for small, meaningful moments. " }
+];
+
+let currentSongIndex = 0;
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const progress = document.querySelector(".progress");
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+const musicTitle = document.getElementById("musicTitle");
+const musicArtist = document.getElementById("musicArtist");
+const musicImg = document.getElementById("musicImg");
+const lyricsText = document.getElementById("lyricsText");
+
+/* LOAD SONG */
+function loadSong(index) {
+  const song = songs[index];
+  audio.src = song.src;
+  musicTitle.textContent = song.title;
+  musicArtist.textContent = song.artist;
+  musicImg.src = song.img;
+  lyricsText.innerHTML = song.lyrics;
+  progress.value = 0;
+  audio.currentTime = 0;
+}
+
+/* PLAY / PAUSE */
+playBtn.addEventListener("click", () => { 
+  if(audio.paused) audio.play(); 
+  else audio.pause(); 
+});
+audio.addEventListener("play", () => playBtn.textContent="⏸");
+audio.addEventListener("pause", () => playBtn.textContent="▶");
+
+/* NEXT / PREV SONG */
+nextBtn.addEventListener("click", () => { 
+  currentSongIndex = (currentSongIndex + 1) % songs.length; 
+  loadSong(currentSongIndex); 
+  audio.play(); 
+});
+prevBtn.addEventListener("click", () => { 
+  currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length; 
+  loadSong(currentSongIndex); 
+  audio.play(); 
+});
+
+/* UPDATE PROGRESS */
+audio.addEventListener("timeupdate", () => {
+  if (!audio.duration) return;
+  progress.value = (audio.currentTime / audio.duration) * 100;
+});
+
+progress.addEventListener("input", () => audio.currentTime = (progress.value/100)*audio.duration);
+audio.addEventListener("ended", () => { 
+  playBtn.textContent="▶"; 
+  progress.value=0; 
+  wave.querySelectorAll("span").forEach(bar => {
+    bar.style.animationPlayState = "paused";
+  });
+});
+
+/* WAVE ANIMATION */
+const wave = document.getElementById("wave");
+audio.addEventListener("play", () => {
+  playBtn.textContent = "⏸";
+  wave.querySelectorAll("span").forEach(bar => {
+    bar.style.animationPlayState = "running";
+  });
+});
+audio.addEventListener("pause", () => {
+  playBtn.textContent = "▶";
+  wave.querySelectorAll("span").forEach(bar => {
+    bar.style.animationPlayState = "paused";
+  });
+});
+
+/* INITIAL LOAD */
+loadSong(currentSongIndex);
+
+</script>
+
+</body>
+</html>
+
