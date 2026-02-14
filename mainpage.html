@@ -77,7 +77,13 @@
   .music-wrapper { display:flex; gap:40px; align-items:center; flex-wrap:wrap; justify-content:center; }
   .music-card-frame { background:#FEEAC9; padding:20px; border-radius:10px; }
   .music-card { background:#ffc6c6; width:320px; padding:20px; border-radius:6px; color:#000; text-align:center; }
-  .music-card img { width:100%; border-radius:4px; margin-bottom:12px; }
+  .music-card img {
+  width: 100%;
+  height: 260px;        /* force same height */
+  object-fit: cover;    /* prevents stretching */
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
   .music-card h3 { font-size:16px; margin-bottom:3px; }
   .music-card p { font-size:13px; opacity:0.7; }
   .progress-container { margin:5px 0; }
@@ -102,10 +108,28 @@
 
   /* Mobile */
   @media (max-width:600px) {
-    .music-wrapper { flex-direction:column; align-items:center; gap:20px; }
-    .music-card, .lyrics { width:90%; height:auto; } 
-    .controls { gap:5px; }
+
+  .music-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
   }
+
+  .music-card {
+    width: 95%;
+  }
+
+  .lyrics {
+    width: 95%;
+    max-height: 250px;   /* smaller on mobile */
+  }
+
+  .music-card img {
+    height: 220px;   /* slightly smaller image on mobile */
+  }
+
+  .controls { gap: 5px; }
+}
   .wave {
     display: flex;
     justify-content: center;
@@ -172,39 +196,6 @@
     margin-top: 10px;
   }
 }
-/* Decorative Images Around Message */
-#about {
-  position: relative;
-  overflow: hidden;
-}
-
-/* small floating images */
-.decor-img {
-  position: absolute;
-  width: 120px;
-  height: 80px;
-  object-fit: contain;
-  opacity: 0.9;
-  animation: floatDecor 6s ease-in-out infinite;
-  opacity: 0.7;
-}
-
-/* positions */
-.decor1 { top: 37%; left: 2%; }
-.decor2 { bottom: 50%; left: 2%; }
-.decor3 { top: 2%; right: 0%; }
-.decor4 { bottom: 5%; right: 8%; }
-
-/* floating animation */
-@keyframes floatDecor {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-15px); }
-  100% { transform: translateY(0px); }
-}
-
-/* smaller for mobile */
-
-
 
 
 </style>
@@ -265,12 +256,6 @@
      
     </p>
   </div>
-
-  <!-- Decorative Images -->
-<img src="img/1.jpg" class="decor-img decor1">
-<img src="img/2.jpg" class="decor-img decor2">
-<img src="img/3.jpg" class="decor-img decor3">
-<img src="img/4.jpeg" class="decor-img decor4">
 
 </section>
 
